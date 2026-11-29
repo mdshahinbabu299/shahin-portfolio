@@ -17,7 +17,7 @@ Polished static portfolio for MD Shahin Babu — Next.js (App Router) + TypeScri
 
 ## CI
 - Attempts used: 0/5
-- Latest run: pending
+- Latest run: pending (attempt 1 failed: missing package-lock.json; generated via lockfile.yml)
 
 ## Remaining
 - User fills placeholders listed in README.md

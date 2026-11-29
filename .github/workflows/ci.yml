@@ -51,6 +51,7 @@ jobs:
           test -f out/index.html || { echo "out/index.html missing"; exit 1; }
           test -f out/sitemap.xml || { echo "out/sitemap.xml missing"; exit 1; }
           test -f out/robots.txt || { echo "out/robots.txt missing"; exit 1; }
+          ls -lh out/index.html
           echo "Static export OK"
 
       - name: Upload static site
@@ -59,3 +60,10 @@ jobs:
           name: static-site
           path: out
           retention-days: 7
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### CI result: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Lint, typecheck and static build ran on commit \`${{ github.sha }}\`." >> "$GITHUB_STEP_SUMMARY"
