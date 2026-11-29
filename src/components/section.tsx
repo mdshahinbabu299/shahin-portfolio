@@ -25,7 +25,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`section-shell scroll-mt-24 py-20 md:py-28 ${className}`}
+      className={`section-shell scroll-mt-24 py-14 md:py-28 ${className}`}
     >
       <Reveal className="max-w-2xl">
         <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brand">
@@ -42,7 +42,7 @@ export function Section({
           <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </Reveal>
-      <div className="mt-10 md:mt-14">{children}</div>
+      <div className="mt-8 md:mt-14">{children}</div>
     </section>
   );
 }

@@ -95,8 +95,10 @@ export function Header() {
 
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="border-t border-line bg-bg/95 px-5 pb-6 pt-3 backdrop-blur-xl md:hidden"
+        className={`overflow-hidden border-t bg-bg/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 md:hidden ${
+          open ? "max-h-96 border-line opacity-100" : "max-h-0 border-transparent opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!open}
       >
         <nav aria-label="Mobile">
           <ul className="flex flex-col">

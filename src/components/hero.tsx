@@ -34,7 +34,7 @@ export function Hero() {
 
       <h1
         id="hero-title"
-        className="mt-7 max-w-4xl text-[clamp(2.6rem,11vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink"
+        className="mt-7 max-w-4xl text-[clamp(2.35rem,10vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink"
       >
         <span className="sr-only">
           {site.name} — {site.role}, {site.stackLine}
@@ -83,7 +83,7 @@ export function Hero() {
           </a>
           <a
             href={hero.secondaryCta.href}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3.5 text-[15px] font-semibold text-ink backdrop-blur transition-colors duration-200 hover:border-brand/50 hover:text-brand"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3.5 text-[15px] font-semibold text-ink  transition-colors duration-200 hover:border-brand/50 hover:text-brand"
           >
             {hero.secondaryCta.label}
           </a>
@@ -94,7 +94,7 @@ export function Hero() {
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.6 }}
-        className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-[13px] text-faint md:mt-20"
+        className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5 text-[12px] text-faint md:mt-20 md:gap-x-6 md:pt-6 md:text-[13px]"
       >
         <span className="inline-flex items-center gap-2">
           <IconSparkle size={15} className="text-brand" />
@@ -109,7 +109,7 @@ export function Hero() {
           <IconGithub size={15} />
           mdshahinbabu299
         </a>
-        <span className="hidden sm:inline">Built from a phone · Termux → GitHub Actions</span>
+        <span>Built from a phone · Termux → GitHub Actions</span>
       </motion.div>
     </section>
   );

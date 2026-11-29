@@ -65,7 +65,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <motion.article
       initial={reduce ? false : { opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.6, delay: reduce ? 0 : index * 0.07, ease: EASE_OUT }}
       whileHover={reduce ? undefined : { y: -4 }}
       onPointerMove={(event) => {

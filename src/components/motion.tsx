@@ -40,7 +40,7 @@ export function Reveal({ children, delay = 0, className, as = "div" }: RevealPro
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true }}
       variants={variants}
       transition={reduce ? undefined : { delay }}
     >
@@ -61,7 +61,7 @@ export function Stagger({ children, className, stagger = 0.08 }: StaggerProps) {
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={{ once: true }}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: stagger } },
