@@ -13,13 +13,13 @@ carries the same tree on `feat/portfolio-site`. Delete `feat/portfolio`
 after merge.
 
 ## Completed
-- [x] Repo `mdshahinbabu299/shahin-portfolio` (private) with `main` initial commit
-- [x] Project scaffold: package.json, tsconfig, next.config (output: export), PostCSS + Tailwind v4, ESLint flat config
+- [x] Repo `mdshahinbabu299/shahin-portfolio` (now **public** — user approved for GitHub Pages)
+- [x] Project scaffold: package.json, tsconfig, next.config (output: export, env basePath), PostCSS + Tailwind v4, ESLint flat config
 - [x] Design system: dark-first tokens with light toggle, accent color, glass cards
 - [x] Hero, About, Skills, Projects, How I build, Contact, Footer (data-driven)
 - [x] SEO: metadata, OG image, sitemap, robots, favicon
-- [x] GitHub Actions: CI (lint + typecheck + build on push/PR), manual Cloudflare Pages deploy
-- [x] README + placeholders list
+- [x] GitHub Actions: CI (lint + typecheck + build), GitHub Pages deploy (pages.yml), Cloudflare deploy (deploy.yml), lockfile generator
+- [x] Deployed to GitHub Pages: https://mdshahinbabu299.github.io/shahin-portfolio/
 
 ## CI
 - Attempts used: 2/5 (1: missing package-lock.json → generated via lockfile.yml; 2: legacy FlatCompat ESLint config → switched to native flat config)

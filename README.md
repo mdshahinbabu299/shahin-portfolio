@@ -94,9 +94,29 @@ Leave it unset to fall back to `https://shahin-portfolio.pages.dev`.
 
 ---
 
-## 4. Deploy to Cloudflare Pages
+## 4. Deploy
 
-### One-time setup
+### GitHub Pages (active)
+
+The repo is public, so the site deploys to GitHub Pages:
+
+- Live: https://mdshahinbabu299.github.io/shahin-portfolio/
+- `main` deploys automatically on push (`.github/workflows/pages.yml`).
+- Manual deploy of any ref:
+
+  ```bash
+  gh workflow run pages.yml --ref feat/portfolio-site
+  ```
+
+Because Pages serves the site under `/shahin-portfolio/`, that workflow builds with
+`NEXT_PUBLIC_BASE_PATH=/shahin-portfolio` (handled by `next.config.ts`).
+Optionally set the canonical URL used by sitemap/robots/OG:
+
+```bash
+gh variable set NEXT_PUBLIC_SITE_URL --body "https://mdshahinbabu299.github.io/shahin-portfolio"
+```
+
+### Cloudflare Pages (optional alternative)
 
 1. Create a Cloudflare Pages project (direct upload, no Git integration needed):
 
@@ -116,18 +136,16 @@ Leave it unset to fall back to `https://shahin-portfolio.pages.dev`.
    gh secret set CLOUDFLARE_PROJECT_NAME  # e.g. shahin-portfolio
    ```
 
-4. Optional custom domain: Pages project → **Custom domains** → add `shahinlab.cv` and point DNS as Cloudflare instructs.
+4. Deploy manually:
 
-### Deploy
+   ```bash
+   gh workflow run deploy.yml --ref main
+   ```
 
-Manual only:
+   The workflow builds with no basePath (root-domain hosting), lints and typechecks, then
+   runs `wrangler pages deploy out`.
 
-```bash
-gh workflow run deploy.yml --ref main
-gh run list --workflow deploy.yml --limit 1
-```
-
-The workflow builds, lints and typechecks, then runs `wrangler pages deploy out`.
+5. Custom domain: Pages project → **Custom domains** → add `shahinlab.cv` and point DNS as Cloudflare instructs. Then update `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
