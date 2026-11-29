@@ -16,9 +16,11 @@ Polished static portfolio for MD Shahin Babu — Next.js (App Router) + TypeScri
 - [x] README + placeholders list
 
 ## CI
-- Attempts used: 0/5
-- Latest run: pending (attempt 1 failed: missing package-lock.json; generated via lockfile.yml)
+- Attempts used: 2/5 (1: missing package-lock.json → generated via lockfile.yml; 2: legacy FlatCompat ESLint config → switched to native flat config)
+- Latest run: 46291737445 — success (lint + typecheck + build + static-output checks)
+- Site verified from the built artifact: theme toggle, mobile menu, scroll reveals, no console errors
 
 ## Remaining
+- User reviews and merges the PR (agent never merges)
 - User fills placeholders listed in README.md
 - User sets Cloudflare Pages secrets and runs the deploy workflow
