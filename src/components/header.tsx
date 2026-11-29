@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { nav } from "@/data/site";
 import { IconClose, IconMenu } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -13,7 +13,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -82,7 +81,6 @@ export function Header() {
             Hire me
           </a>
           <button
-            ref={menuButtonRef}
             type="button"
             className="grid size-10 place-items-center rounded-full border border-line bg-surface text-ink md:hidden"
             aria-expanded={open}
